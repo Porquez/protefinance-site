@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- ===== SEO de base ===== -->
+<title>Épisode 1 : Anatomie d'un projet Flutter prêt pour la production — MémoVie Dév/Ops</title>
+<meta name="description" content="Tutoriel Flutter Android en français : choisir l'identifiant d'application, maîtriser versionName et versionCode, créer des variantes dev et prod installables côte à côte. Épisode 1 de la série MémoVie Dév/Ops.">
+<meta name="keywords" content="tutoriel flutter français, flutter android production, applicationId flutter, versionCode versionName flutter, flavors flutter dev prod, variantes flutter, publier app flutter play store">
+<meta name="author" content="ProtéFinance — Patrick Porquez">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://porquez.github.io/protefinance-site/memovie-tuto-01.html">
+
+<!-- ===== Open Graph (partage Facebook / LinkedIn) ===== -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MémoVie Dév/Ops">
+<meta property="og:title" content="Épisode 1 : Anatomie d'un projet Flutter prêt pour la production">
+<meta property="og:description" content="Identifiant d'application, versions, variantes dev et prod : les fondations d'une app Flutter Android avant sa publication sur le Play Store. 20 à 30 minutes.">
+<meta property="og:url" content="https://porquez.github.io/protefinance-site/memovie-tuto-01.html">
+<meta property="og:image" content="https://porquez.github.io/protefinance-site/memovie-og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="fr_FR">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Épisode 1 : Anatomie d'un projet Flutter prêt pour la production">
+<meta name="twitter:description" content="Identifiant, versions, variantes dev et prod : les fondations d'une app Flutter Android prête pour le Play Store.">
+<meta name="twitter:image" content="https://porquez.github.io/protefinance-site/memovie-og.png">
+
+<meta name="theme-color" content="#16305a">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Anatomie d'un projet Flutter prêt pour la production",
+  "description": "Choisir l'identifiant d'application, maîtriser versionName et versionCode, créer des variantes dev et prod avec Flutter pour Android.",
+  "inLanguage": "fr-FR",
+  "datePublished": "2026-11-22",
+  "author": { "@type": "Person", "name": "Patrick Porquez" },
+  "publisher": { "@type": "Organization", "name": "ProtéFinance", "url": "https://porquez.github.io/protefinance-site/" },
+  "image": "https://porquez.github.io/protefinance-site/memovie-og.png",
+  "proficiencyLevel": "Beginner"
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --navy:#16305a; --navy2:#1e3a68; --navy3:#0f2747;
+    --amber:#f5a623; --amber-d:#e2941a;
+    --ink:#1b2430; --muted:#5a6676; --line:#e6ebf2; --panel:#f4f6fa; --white:#fff;
+    --code-bg:#0f1b2e; --code-ink:#dbe4f2; --out-bg:#f4f6fa;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Poppins',system-ui,Segoe UI,Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.7;}
+  a{color:var(--navy);text-decoration:underline;text-decoration-color:rgba(245,166,35,.7);text-underline-offset:3px;}
+  a:hover{text-decoration-color:var(--amber);}
+
+  /* EN-TÊTE */
+  .topbar{background:var(--navy3);color:#cdd8ea;font-size:14px;}
+  .topbar .in{max-width:780px;margin:0 auto;padding:12px 20px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+  .topbar a{color:#fff;text-decoration:none;font-weight:500;}
+  .topbar a:hover{color:var(--amber);}
+  .hero{background:radial-gradient(900px 500px at 80% -10%,#27507f 0%,rgba(39,80,127,0) 60%),linear-gradient(160deg,#1b3e6e,#16305a 60%,#112646);color:#fff;padding:54px 20px 60px;}
+  .hero .in{max-width:780px;margin:0 auto;}
+  .kicker{display:inline-block;background:var(--amber);color:#14305a;font-weight:800;font-size:13px;letter-spacing:.5px;padding:6px 14px;border-radius:999px;margin-bottom:18px;}
+  .hero h1{font-size:clamp(28px,4.6vw,42px);font-weight:800;letter-spacing:-.5px;line-height:1.2;margin-bottom:14px;}
+  .hero p{color:#cdd8ea;font-size:17px;}
+  .meta{display:flex;gap:22px;flex-wrap:wrap;margin-top:20px;color:#9fb2cc;font-size:14px;}
+
+  /* ARTICLE */
+  article{max-width:780px;margin:0 auto;padding:46px 20px 30px;}
+  article h2{font-size:clamp(22px,3vw,27px);font-weight:800;color:var(--navy);letter-spacing:-.3px;margin:46px 0 14px;line-height:1.3;}
+  article h2 .n{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:10px;background:rgba(245,166,35,.16);color:var(--amber-d);font-size:17px;margin-right:10px;vertical-align:2px;}
+  article p{margin:0 0 16px;font-size:16.5px;}
+  article ul{margin:0 0 18px 22px;}
+  article li{margin-bottom:8px;font-size:16.5px;}
+  strong{font-weight:600;color:var(--navy);}
+  code{font-family:'JetBrains Mono',Consolas,monospace;font-size:.88em;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:1px 6px;color:#14305a;}
+
+  /* BLOCS DE CODE */
+  .code{position:relative;margin:0 0 18px;}
+  .code .lab{position:absolute;top:0;left:16px;transform:translateY(-50%);background:var(--amber);color:#14305a;font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;padding:2px 10px;border-radius:999px;}
+  .code pre{background:var(--code-bg);color:var(--code-ink);border-radius:14px;padding:22px 18px 18px;overflow-x:auto;font-family:'JetBrains Mono',Consolas,monospace;font-size:14px;line-height:1.6;}
+  .code pre code{background:none;border:0;padding:0;color:inherit;font-size:inherit;}
+  .code.out pre{background:var(--out-bg);color:#2b3a4f;border:1px solid var(--line);}
+  .code.out .lab{background:#cdd8ea;}
+  .copy{position:absolute;top:10px;right:10px;background:rgba(255,255,255,.1);color:#dbe4f2;border:1px solid rgba(255,255,255,.2);border-radius:8px;font:500 12px 'Poppins',sans-serif;padding:5px 10px;cursor:pointer;}
+  .copy:hover{background:rgba(245,166,35,.25);}
+  .copy.ok{background:var(--amber);color:#14305a;border-color:var(--amber);}
+
+  /* ENCADRÉS */
+  .box{border-radius:14px;padding:18px 20px;margin:0 0 20px;font-size:15.5px;}
+  .box p{font-size:15.5px;margin:0;}
+  .box.tip{background:#fff8ea;border:1px solid #f7dca8;}
+  .box.info{background:var(--panel);border:1px solid var(--line);}
+  .box.key{background:var(--navy);color:#fff;}
+  .box.key strong{color:var(--amber);}
+  .box.key code{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);color:#fff;}
+  .goals{list-style:none;margin:0 0 18px !important;}
+  .goals li{position:relative;padding-left:30px;}
+  .goals li::before{content:"✓";position:absolute;left:0;top:0;color:var(--amber-d);font-weight:800;}
+
+  /* TABLEAUX */
+  .tbl{overflow-x:auto;margin:0 0 20px;}
+  table{width:100%;border-collapse:collapse;font-size:15px;}
+  th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);}
+  th{background:var(--panel);color:var(--navy);font-weight:600;}
+
+  /* PIÈGES */
+  .traps{display:grid;gap:12px;margin:0 0 20px;}
+  .trap{border:1px solid var(--line);border-left:4px solid var(--amber);border-radius:12px;padding:14px 18px;font-size:15.5px;}
+  .trap b{color:var(--navy);display:block;margin-bottom:2px;}
+
+  /* SÉRIE + SUITE */
+  .next{background:linear-gradient(135deg,#1e3a68,#16305a);color:#fff;border-radius:20px;padding:30px 28px;margin:40px 0 10px;}
+  .next h3{font-size:20px;font-weight:800;margin-bottom:8px;}
+  .next p{color:#cdd8ea;margin:0;font-size:15.5px;}
+  .series{max-width:780px;margin:0 auto;padding:10px 20px 50px;}
+  .series h3{font-size:18px;color:var(--navy);font-weight:800;margin-bottom:14px;}
+  .series ol{list-style:none;display:grid;gap:8px;}
+  .series li{display:flex;gap:12px;align-items:center;padding:10px 14px;border:1px solid var(--line);border-radius:12px;font-size:15px;color:var(--muted);}
+  .series li .ep{font-weight:700;color:var(--navy);min-width:62px;}
+  .series li.now{border-color:var(--amber);background:#fff8ea;color:var(--ink);}
+  .series li .tag{margin-left:auto;font-size:12px;font-weight:700;color:#14305a;background:var(--amber);padding:2px 10px;border-radius:999px;}
+  .series li .soon{margin-left:auto;font-size:12px;color:var(--muted);}
+
+  /* BANDEAU TESTEUR */
+  .testeur{background:var(--panel);border-top:1px solid var(--line);text-align:center;padding:44px 20px;}
+  .testeur h3{font-size:22px;font-weight:800;color:var(--navy);margin-bottom:8px;}
+  .testeur p{color:var(--muted);max-width:560px;margin:0 auto 20px;}
+  .btn{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:16px;padding:14px 26px;border-radius:14px;text-decoration:none;background:linear-gradient(90deg,var(--amber),var(--amber-d));color:#14305a;box-shadow:0 12px 26px rgba(245,166,35,.3);transition:transform .15s ease;}
+  .btn:hover{transform:translateY(-2px);}
+
+  footer{background:#fff;border-top:1px solid var(--line);padding:30px 20px;text-align:center;color:var(--muted);font-size:14px;}
+  footer a{color:var(--navy);font-weight:500;margin:0 10px;text-decoration:none;}
+  footer .made{margin-top:12px;font-size:13px;}
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="in">
+  <a href="memovie.html">← MémoVie</a>
+  <span>Série MémoVie Dév/Ops · De <code style="background:none;border:0;color:#fff;padding:0">flutter create</code> au Play Store</span>
+</div></div>
+
+<header class="hero"><div class="in">
+  <span class="kicker">ÉPISODE 1 · SAISON 1 : DES FONDATIONS PROPRES</span>
+  <h1>Anatomie d'un projet Flutter prêt pour la production</h1>
+  <p>Identifiant d'application, numéros de version et variantes <code style="background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);color:#fff">dev</code> / <code style="background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);color:#fff">prod</code> : trois décisions à prendre avant même d'écrire une ligne de code métier.</p>
+  <div class="meta"><span>⏱ 20 à 30 minutes</span><span>📱 Flutter · Android</span><span>✍️ Patrick Porquez</span></div>
+</div></header>
+
+<article>
+
+  <h2>Le problème</h2>
+  <p>Quand j'ai développé MémoVie, je compilais et j'installais l'application directement depuis mon poste. Tout allait bien… jusqu'à l'entrée en Test interne sur le Play Store. Là, trois questions sont arrivées d'un coup : quel identifiant définitif donner à l'application, comment numéroter les versions sans se faire refuser un envoi, et comment tester une nouvelle version sur mon téléphone sans écraser celle des testeurs.</p>
+  <p>Cet épisode répond à ces trois questions avant même d'écrire une ligne de code métier.</p>
+
+  <h2>Ce que vous aurez à la fin</h2>
+  <p>Un projet Flutter Android propre, versionné dans Git, avec :</p>
+  <ul class="goals">
+    <li>un identifiant d'application choisi en connaissance de cause ;</li>
+    <li>une version maîtrisée, que l'on peut forcer à la compilation ;</li>
+    <li>deux variantes, <code>dev</code> et <code>prod</code>, installables côte à côte sur le même téléphone.</li>
+  </ul>
+  <div class="box info"><p>Pour ne pas dévoiler le code de MémoVie, nous travaillons sur un projet de démonstration, <strong>Mémo Démo</strong>, construit exactement comme l'application réelle.</p></div>
+
+  <h2>Prérequis</h2>
+  <ul>
+    <li>Flutter installé, avec la chaîne d'outils Android (j'utilise Flutter 3.41.6 et le JDK 17 sous WSL2 / Debian) ;</li>
+    <li>Git ;</li>
+    <li>aucun téléphone ni émulateur n'est nécessaire : nous vérifierons tout par compilation.</li>
+  </ul>
+
+  <h2><span class="n">1</span>Vérifier son environnement</h2>
+  <div class="code"><span class="lab">bash</span><pre><code>flutter --version
+git --version
+java -version
+flutter doctor</code></pre></div>
+  <p>Vous devez voir des coches vertes pour <em>Flutter</em> et <em>Android toolchain</em>. Si <code>flutter doctor</code> affiche « No devices available », ce n'est pas un problème : c'est même la situation normale sous WSL, et c'est exactement celle de la chaîne d'intégration continue que nous construirons plus tard.</p>
+  <div class="box tip"><p><strong>Conseil :</strong> si Flutter vous propose une mise à jour, attendez. Gardez la même version tout au long d'un projet, et nous fixerons cette version dans l'intégration continue pour que votre poste et le serveur compilent à l'identique.</p></div>
+
+  <h2><span class="n">2</span>Créer le projet et sa première validation</h2>
+  <div class="code"><span class="lab">bash</span><pre><code>mkdir -p ~/tuto &amp;&amp; cd ~/tuto
+flutter create --org com.exemple --platforms android memo_demo
+cd memo_demo
+git init
+git branch -m main
+git add .
+git commit -m "chore: projet Flutter initial"
+flutter build apk --debug</code></pre></div>
+  <p>Deux options méritent qu'on s'y arrête :</p>
+  <ul>
+    <li><code>--org com.exemple</code> définit le début de l'identifiant de l'application. Mettez-y votre propre domaine inversé (<code>fr.mondomaine</code>).</li>
+    <li><code>--platforms android</code> évite de générer des dossiers iOS, web ou desktop dont vous n'avez pas besoin.</li>
+  </ul>
+  <p>La première compilation prend une à deux minutes, le temps que Gradle télécharge ses dépendances. Vous devez obtenir :</p>
+  <div class="code out"><span class="lab">résultat</span><pre><code>✓ Built build/app/outputs/flutter-apk/app-debug.apk</code></pre></div>
+  <div class="box tip"><p><strong>Astuce :</strong> Git crée encore souvent une branche <code>master</code> par défaut. Pour que tous vos futurs dépôts démarrent sur <code>main</code> :</p></div>
+  <div class="code"><span class="lab">bash</span><pre><code>git config --global init.defaultBranch main</code></pre></div>
+
+  <h2><span class="n">3</span>Comprendre l'identifiant et la version</h2>
+  <p>Regardons ce que Flutter a généré :</p>
+  <div class="code"><span class="lab">bash</span><pre><code>grep -n "namespace\|applicationId\|versionCode\|versionName" android/app/build.gradle.kts
+grep -n "^version" pubspec.yaml</code></pre></div>
+  <div class="code out"><span class="lab">résultat</span><pre><code>9:    namespace = "com.exemple.memo_demo"
+24:        applicationId = "com.exemple.memo_demo"
+29:        versionCode = flutter.versionCode
+30:        versionName = flutter.versionName
+19:version: 1.0.0+1</code></pre></div>
+  <p><strong>L'identifiant d'application</strong> (<code>applicationId</code>) est l'identité de votre application sur le Play Store. <strong>Une fois l'application publiée, il ne peut plus jamais changer.</strong> Choisissez-le dès maintenant. L'espace de noms (<code>namespace</code>), lui, ne concerne que l'organisation du code.</p>
+  <p><strong>La version</strong> <code>1.0.0+1</code> se lit en deux parties :</p>
+  <div class="tbl"><table>
+    <tr><th>Partie</th><th>Nom Android</th><th>Rôle</th></tr>
+    <tr><td><code>1.0.0</code></td><td><code>versionName</code></td><td>numéro affiché aux utilisateurs</td></tr>
+    <tr><td><code>1</code></td><td><code>versionCode</code></td><td>entier interne, qui doit <strong>augmenter à chaque envoi</strong> sur le Play Store</td></tr>
+  </table></div>
+  <p>Notre application n'est pas encore une 1.0 : passons-la en <code>0.1.0+1</code>, puis vérifions ce que Gradle a réellement inscrit.</p>
+  <div class="code"><span class="lab">bash</span><pre><code>sed -i 's/^version: .*/version: 0.1.0+1/' pubspec.yaml
+flutter build apk --debug
+grep -E '"versionCode"|"versionName"' build/app/outputs/apk/debug/output-metadata.json</code></pre></div>
+  <div class="code out"><span class="lab">résultat</span><pre><code>      "versionCode": 1,
+      "versionName": "0.1.0",</code></pre></div>
+  <p>On peut aussi forcer ces valeurs au moment de compiler, sans toucher à <code>pubspec.yaml</code> :</p>
+  <div class="code"><span class="lab">bash</span><pre><code>flutter build apk --debug --build-name=0.1.0 --build-number=42
+grep -E '"versionCode"|"versionName"' build/app/outputs/apk/debug/output-metadata.json</code></pre></div>
+  <div class="code out"><span class="lab">résultat</span><pre><code>      "versionCode": 42,
+      "versionName": "0.1.0",</code></pre></div>
+  <div class="box key"><p><strong>Retenez ce mécanisme :</strong> c'est lui qui permettra à l'intégration continue de donner automatiquement un numéro croissant à chaque compilation.</p></div>
+  <p>On valide et on pose une première étiquette :</p>
+  <div class="code"><span class="lab">bash</span><pre><code>git add pubspec.yaml
+git commit -m "chore: version 0.1.0+1"
+git tag -a v0.1.0 -m "Projet initial"</code></pre></div>
+  <p><em>Au passage, vous verrez peut-être « 8 packages have newer versions incompatible with dependency constraints ». Ce n'est pas une erreur, seulement une information. Nous traiterons les mises à jour de dépendances dans un prochain épisode.</em></p>
+
+  <h2><span class="n">4</span>Créer deux variantes, dev et prod</h2>
+  <p><strong>Une variante</strong> (<em>flavor</em> en anglais) est une déclinaison de la même application, compilée à partir du même code avec quelques réglages différents.</p>
+  <p>Sans variantes, la version en cours de développement que vous installez sur votre téléphone <strong>écrase</strong> celle du Play Store, avec ses données. Avec deux variantes, Android voit deux applications distinctes :</p>
+  <div class="tbl"><table>
+    <tr><th></th><th><code>dev</code></th><th><code>prod</code></th></tr>
+    <tr><td>Identifiant</td><td><code>com.exemple.memo_demo.dev</code></td><td><code>com.exemple.memo_demo</code></td></tr>
+    <tr><td>Nom sous l'icône</td><td>Mémo Démo DEV</td><td>Mémo Démo</td></tr>
+    <tr><td>Version affichée</td><td>0.1.0-dev</td><td>0.1.0</td></tr>
+    <tr><td>Usage</td><td>vos essais, données de test</td><td>testeurs, puis public</td></tr>
+  </table></div>
+  <p>Ouvrez <code>android/app/build.gradle.kts</code> et ajoutez, dans le bloc <code>android { … }</code>, juste après <code>defaultConfig { … }</code> :</p>
+  <div class="code"><span class="lab">kotlin</span><pre><code>    flavorDimensions += "env"
+    productFlavors {
+        create("dev") {
+            dimension = "env"
+            applicationIdSuffix = ".dev"
+            versionNameSuffix = "-dev"
+            resValue("string", "app_name", "Mémo Démo DEV")
+        }
+        create("prod") {
+            dimension = "env"
+            resValue("string", "app_name", "Mémo Démo")
+        }
+    }</code></pre></div>
+  <p>Puis faites en sorte que le nom affiché provienne de la variante :</p>
+  <div class="code"><span class="lab">bash</span><pre><code>sed -i 's/android:label="memo_demo"/android:label="@string\/app_name"/' android/app/src/main/AndroidManifest.xml
+grep -n "android:label" android/app/src/main/AndroidManifest.xml</code></pre></div>
+  <p>Compilez les deux variantes :</p>
+  <div class="code"><span class="lab">bash</span><pre><code>flutter build apk --debug --flavor dev
+grep -E '"applicationId"|"versionName"' build/app/outputs/apk/dev/debug/output-metadata.json
+flutter build apk --debug --flavor prod
+ls build/app/outputs/flutter-apk/</code></pre></div>
+  <div class="code out"><span class="lab">résultat</span><pre><code>✓ Built build/app/outputs/flutter-apk/app-dev-debug.apk
+  "applicationId": "com.exemple.memo_demo.dev",
+      "versionName": "0.1.0-dev",
+✓ Built build/app/outputs/flutter-apk/app-prod-debug.apk</code></pre></div>
+  <div class="box key"><p><strong>À partir de maintenant</strong>, précisez toujours <code>--flavor dev</code> ou <code>--flavor prod</code> à la compilation.</p></div>
+
+  <h2><span class="n">5</span>Valider et clôturer</h2>
+  <div class="code"><span class="lab">bash</span><pre><code>rm -f build/app/outputs/flutter-apk/app-debug.apk*
+echo ".vscode/" &gt;&gt; .gitignore
+git add .gitignore android/app/build.gradle.kts android/app/src/main/AndroidManifest.xml
+git commit -m "feat: variantes dev et prod"
+git tag -a episode-01 -m "Fin de l'épisode 1"
+git log --oneline --decorate</code></pre></div>
+  <p>Le dossier <code>.vscode/</code> contient les réglages personnels de votre éditeur : il n'a pas sa place dans le dépôt.</p>
+
+  <h2>Pièges fréquents</h2>
+  <div class="traps">
+    <div class="trap"><b>Changer l'identifiant après publication</b>Impossible. Le Play Store y verrait une autre application.</div>
+    <div class="trap"><b>Oublier <code>--flavor</code> une fois les variantes déclarées</b>La compilation échoue ou ne produit pas le fichier attendu.</div>
+    <div class="trap"><b>Réutiliser un <code>versionCode</code></b>Le Play Store refuse l'envoi. Il doit toujours augmenter.</div>
+    <div class="trap"><b>Mettre à jour Flutter en cours de projet sans le décider</b>Les compilations deviennent difficiles à reproduire.</div>
+  </div>
+
+  <div class="next">
+    <h3>Prochain épisode : versionner sans se tromper</h3>
+    <p>Versionnage sémantique, étiquettes Git et <code style="background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);color:#fff">versionCode</code> toujours croissant, avant de les automatiser complètement.</p>
+  </div>
+</article>
+
+<section class="series">
+  <h3>La saison 1 : des fondations propres</h3>
+  <ol>
+    <li class="now"><span class="ep">Ép. 1</span>Anatomie d'un projet Flutter prêt pour la production<span class="tag">VOUS ÊTES ICI</span></li>
+    <li><span class="ep">Ép. 2</span>Versionner sans se tromper<span class="soon">bientôt</span></li>
+    <li><span class="ep">Ép. 3</span>Qualité automatique en local<span class="soon">bientôt</span></li>
+    <li><span class="ep">Ép. 4</span>Des tests qui valent le coup<span class="soon">bientôt</span></li>
+  </ol>
+</section>
+
+<section class="testeur">
+  <h3>Et l'application qui a inspiré cette série ?</h3>
+  <p>MémoVie est en test sur le Play Store. Si vous avez un téléphone Android, devenez testeur fondateur : inscription en 2 minutes avec votre adresse Gmail.</p>
+  <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLScxVBAHi30iToycEJ3DzM5JLZX2o5_SeOtBYSy3agblug4l5w/viewform" rel="noopener">🎖️ Devenir testeur fondateur</a>
+</section>
+
+<footer>
+  <div>
+    <a href="memovie.html">MémoVie</a>·
+    <a href="mentions-legales.html">Mentions légales</a>·
+    <a href="mailto:porquez.p@gmx.fr">Contact</a>
+  </div>
+  <div class="made">© 2026 ProtéFinance · Série MémoVie Dév/Ops · 🇫🇷 Fait en France</div>
+</footer>
+
+<script>
+  // Bouton « Copier » sur les blocs de commandes (pas sur les résultats)
+  document.querySelectorAll('.code:not(.out)').forEach(function (box) {
+    var btn = document.createElement('button');
+    btn.className = 'copy';
+    btn.type = 'button';
+    btn.textContent = 'Copier';
+    btn.addEventListener('click', function () {
+      var txt = box.querySelector('code').innerText;
+      navigator.clipboard.writeText(txt).then(function () {
+        btn.textContent = 'Copié ✓'; btn.classList.add('ok');
+        setTimeout(function () { btn.textContent = 'Copier'; btn.classList.remove('ok'); }, 1600);
+      });
+    });
+    box.appendChild(btn);
+  });
+</script>
+
+</body>
+</html>
