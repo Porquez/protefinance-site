@@ -49,7 +49,7 @@
       <p>by ProtéFinance</p>
     </div>
   </div>
-  <p>Politique de confidentialité — Dernière mise à jour : 31 octobre 2026</p>
+  <p>Politique de confidentialité — Dernière mise à jour : 29 novembre 2026 (version 2.53.33)</p>
 </header>
 
 <main>
@@ -74,17 +74,19 @@
     <li>Vos contacts de l'annuaire personnel</li>
     <li>Vos données de santé : mesures, rendez-vous, traitements et pilulier</li>
     <li>Vos préférences d'application (thème, horaires de notifications)</li>
-    <li>Vos listes de courses, congés, entrées scolaires et voyages</li>
+    <li>Vos congés, activités et entrées scolaires</li>
     <li>Vos documents et pièces jointes</li>
     <li>Votre coffre-fort (mots de passe, cartes)</li>
   </ul>
+  <p>Si vous aviez saisi des listes de courses, des voyages ou des séances de sport dans une version précédente, ces données restent stockées sur votre appareil, chiffrées, même si ces modules ne sont plus proposés.</p>
 
   <div class="highlight">
-    <strong>Note sur cette version.</strong> Certaines fonctions « connectées »
-    (messagerie familiale synchronisée, rappels déclenchés automatiquement à
-    l'arrivée sur un lieu) sont <strong>désactivées</strong> dans la version
-    actuelle. Les fonctions familiales <strong>locales</strong> restent
-    disponibles, sans transmission de données.
+    <strong>Note sur cette version.</strong> Depuis la version 2.53.33, MémoVie
+    se concentre sur la mémoire du quotidien. Sont <strong>désactivés</strong> :
+    la messagerie familiale (locale et synchronisée), les rappels déclenchés à
+    l'arrivée sur un lieu, l'intelligence artificielle externe et la lecture des
+    pas. Le suivi de la famille (profils des enfants, école, activités) reste
+    disponible, <strong>en local</strong>, sans transmission de données.
   </div>
 
   <h2>2b. Données de santé, traitements et pilulier</h2>
@@ -96,12 +98,11 @@
     (tous les jours, 1 jour sur 2, 1 jour sur 3 ou rythme personnalisé) sont
     générés <strong>localement</strong>. Ces données ne sont jamais transmises,
     partagées ni analysées par ProtéFinance.<br><br>
-    <strong>Nombre de pas (optionnel) :</strong> si vous l'activez, MémoVie peut
-    <strong>lire</strong> votre nombre de pas quotidien depuis
-    <strong>Health Connect</strong> (Google), où votre application de montre
-    (Mi Fitness, Zepp, Garmin Connect…) les dépose. Ces pas sont affichés et
-    conservés <strong>localement</strong> ; ils ne sont ni partagés ni envoyés à
-    un serveur. Vous pouvez révoquer cet accès à tout moment dans Health Connect.<br><br>
+    <strong>Nombre de pas :</strong> depuis la version 2.53.33, MémoVie
+    <strong>ne lit plus</strong> vos pas et ne demande plus d'accès à
+    <strong>Health Connect</strong>. Les pas importés auparavant restent sur votre
+    appareil. Si vous aviez autorisé l'accès, vous pouvez le révoquer dans
+    l'application Health Connect.<br><br>
     <strong>MémoVie n'est pas un dispositif médical</strong> et ne remplace pas
     un avis médical professionnel. Les rappels sont une aide-mémoire personnelle.
   </div>
@@ -118,10 +119,15 @@
   <p>Aucune donnée ne quitte votre appareil par défaut. Les seuls envois possibles, si vous activez la fonction correspondante :</p>
   <ul>
     <li><strong>Sauvegarde Google Drive</strong> (optionnelle) : un fichier de sauvegarde <strong>chiffré</strong> est déposé sur <em>votre</em> Google Drive. Voir la <a href="https://policies.google.com/privacy" target="_blank">politique de Google</a>.</li>
-    <li><strong>Intelligence artificielle</strong> (optionnelle) : si vous activez l'IA et saisissez votre clé API, le texte que vous soumettez est envoyé à l'API <strong>Anthropic</strong>. Voir la <a href="https://www.anthropic.com/privacy" target="_blank">politique d'Anthropic</a>.</li>
     <li><strong>Cartes</strong> : l'affichage d'une carte charge des tuiles depuis <strong>OpenStreetMap</strong> (les coordonnées consultées et votre adresse IP sont transmises au serveur de tuiles).</li>
     <li><strong>Reconnaissance vocale</strong> : la dictée utilise le service de reconnaissance vocale de votre téléphone (souvent Google), selon la politique de ce service.</li>
   </ul>
+  <div class="highlight-green">
+    <strong>Intelligence artificielle :</strong> aucune donnée n'est envoyée à un
+    service d'IA externe. La saisie d'une clé API Anthropic a été retirée, et une
+    clé enregistrée dans une version précédente est effacée automatiquement de
+    votre appareil. L'assistant ELIO fonctionne localement.
+  </div>
   <div class="highlight-green">
     <strong>Rapports de plantage :</strong> désactivés dans cette version.
     Aucune donnée de diagnostic n'est envoyée.
@@ -141,7 +147,6 @@
       <tr><td><strong>Localisation (premier plan)</strong></td><td>Associer un lieu à une note ou une photo (« près de… »), <strong>uniquement quand l'app est ouverte</strong>. Les coordonnées restent sur l'appareil. Pas de localisation en arrière-plan.</td><td>Non</td></tr>
       <tr><td><strong>Alarmes exactes</strong></td><td>Déclencher les rappels à l'heure exacte choisie</td><td>Non</td></tr>
       <tr><td><strong>Démarrage au boot</strong></td><td>Reprogrammer les rappels après un redémarrage</td><td>Non</td></tr>
-      <tr><td><strong>Lecture des pas (Health Connect)</strong></td><td>Afficher vos pas quotidiens (option montre). Lecture seule, local.</td><td>Non</td></tr>
     </tbody>
   </table>
 
@@ -153,18 +158,18 @@
 
   <h2>7. Suppression de vos données</h2>
   <ul>
-    <li><strong>Dans l'app</strong> : Réglages → Données → Supprimer toutes les données</li>
+    <li><strong>Dans l'app</strong> : Réglages → Données et sauvegarde → Supprimer toutes les données</li>
     <li><strong>Désinstallation</strong> : supprime automatiquement toutes les données locales</li>
     <li><strong>Sauvegardes Drive</strong> : vous les supprimez depuis votre Google Drive</li>
-    <li><strong>Pas (Health Connect)</strong> : révoquez l'accès dans l'application Health Connect</li>
+    <li><strong>Health Connect</strong> (si vous l'aviez autorisé avant la version 2.53.33) : révoquez l'accès dans l'application Health Connect</li>
   </ul>
 
   <h2>8. Vos droits (RGPD)</h2>
   <p>Vos données étant sous votre contrôle sur votre appareil, vous exercez directement vos droits :</p>
   <ul>
-    <li><strong>Accès / portabilité</strong> : export chiffré (Réglages → Sauvegarde)</li>
+    <li><strong>Accès / portabilité</strong> : export chiffré (Réglages → Données et sauvegarde → Exporter mes données, ou Sauvegarde &amp; Restauration)</li>
     <li><strong>Rectification</strong> : modification directe dans l'application</li>
-    <li><strong>Effacement</strong> : suppression dans Réglages → Données</li>
+    <li><strong>Effacement</strong> : Réglages → Données et sauvegarde → Supprimer toutes les données</li>
   </ul>
   <p>Pour toute question ou demande : <a href="mailto:porquez.p@gmx.fr">porquez.p@gmx.fr</a>. Vous pouvez aussi saisir la <a href="https://www.cnil.fr" target="_blank">CNIL</a>.</p>
 
